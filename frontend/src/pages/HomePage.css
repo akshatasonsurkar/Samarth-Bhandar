@@ -11,11 +11,12 @@
 .hero-card {
   position: relative;
   overflow: hidden;
-  min-height: 330px;
-  border-radius: 14px;
-  background: linear-gradient(105deg, #155d35 0%, #176b3a 58%, #214e37 100%);
-  box-shadow: 0 12px 30px rgba(18, 74, 42, .16);
-  padding: 42px 46px;
+  min-height: 340px;
+  border-radius: 20px;
+  background: linear-gradient(115deg, #1f8a4c 0%, #27a259 55%, #f29f24 130%);
+  box-shadow: 0 14px 34px rgba(31, 138, 76, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  padding: 44px 48px;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
   align-items: center;
@@ -358,19 +359,6 @@
 .product-grid [class*="price"],
 .product-grid [class*="product-name"] {
   font-family: Calibri, Arial, sans-serif;
-}
-
-.product-grid button {
-  cursor: pointer;
-  background: #ffd43b !important;
-  color: #26351f !important;
-  border-color: #ffd43b !important;
-  border-radius: 8px;
-  transition: background .2s ease, color .2s ease;
-}
-
-.product-grid button:hover {
-  background: #f2c51c !important;
 }
 
 

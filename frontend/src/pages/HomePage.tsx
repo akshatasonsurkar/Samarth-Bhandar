@@ -8,6 +8,8 @@ import {
   MessageCircle,
   Search,
   ShoppingBag,
+  Tag,
+  Truck,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { DadiMascot } from '../components/mascot/DadiMascot';
@@ -106,9 +108,9 @@ export const HomePage: React.FC = () => {
               <HandUnderline width={210} />
 
               <p className="hero-subtitle">
-                Browse daily branded groceries below MRP alongside carefully
-                packed homemade flours, spices, and snacks. Order online for
-                neighbourhood delivery or counter pickup.
+                Daily branded groceries below MRP alongside fresh homemade
+                flours, spices, and snacks — delivered locally or ready for
+                counter pickup.
               </p>
 
               <div className="hero-cta-row">
@@ -131,19 +133,6 @@ export const HomePage: React.FC = () => {
                   </button>
                 )}
               </div>
-
-              <p
-                style={{
-                  marginTop: '1rem',
-                  marginBottom: 0,
-                  fontSize: '0.82rem',
-                  color: 'var(--cocoa-muted)',
-                }}
-              >
-                {isInventoryStale
-                  ? 'Note: Sample / older inventory snapshot shown. Store staff confirm final stock before packing.'
-                  : 'Stock levels reflect our latest Excel inventory import and are verified before dispatch.'}
-              </p>
             </div>
 
             {/* HERO IMAGE AND DADI WELCOME */}
@@ -223,9 +212,8 @@ export const HomePage: React.FC = () => {
             <div>
               <h2>Featured Homemade &amp; Local Products</h2>
               <p>
-                Managed independently by the store so local flours, snacks,
-                and pantry packs are never overwritten by ERP imports. (Marked
-                as sample data until owner confirms.)
+                Freshly packed local flours, spices, and traditional snacks made
+                with care.
               </p>
             </div>
 
@@ -237,29 +225,14 @@ export const HomePage: React.FC = () => {
           <div className="featured-local-layout">
             <aside className="dadi-spotlight-box">
               <div className="dadi-bubble">
-                “Garama-garam homemade batches — Dadi checked!”
+                “Garama-garam homemade batches — packed fresh!”
               </div>
 
-              <DadiMascot
-                pose="snack"
-                size={168}
-                title="Dadi presenting a steaming plate of homemade snacks"
-                description="Happy Indian cook Dadi holding a steel plate of laddoos and homemade treats."
-              />
+              <GroceryBasketIllustration size={120} />
 
               <span className="badge badge-leaf">
-                Independent Local Inventory
+                Homemade &amp; Local Batches
               </span>
-
-              <p
-                style={{
-                  fontSize: '0.82rem',
-                  color: 'var(--cocoa-muted)',
-                  margin: 0,
-                }}
-              >
-                Real photos can be uploaded from the Admin Local Products tab.
-              </p>
             </aside>
 
             <div className="product-grid">
@@ -282,22 +255,27 @@ export const HomePage: React.FC = () => {
           <div className="section-head">
             <div>
               <h2>Offers &amp; Seasonal Highlights</h2>
-              <p>
-                Every offer title, date, and terms field is owner-configurable
-                in Admin Settings.
-              </p>
+              <p>Everyday savings and festive specials from our store.</p>
             </div>
           </div>
 
           <div className="offers-layout">
             {primaryOffer && (
               <div className="offer-ticket">
-                <DadiMascot
-                  pose="offer"
-                  size={130}
-                  title="Dadi pointing to store offer"
-                  description="Dadi holding a paper price tag pointing towards the featured offer."
-                />
+                <div
+                  style={{
+                    width: 64,
+                    height: 64,
+                    borderRadius: 16,
+                    background: 'rgba(255, 255, 255, 0.16)',
+                    display: 'grid',
+                    placeItems: 'center',
+                    flexShrink: 0,
+                  }}
+                  aria-hidden="true"
+                >
+                  <Tag size={30} color="#FFE6A3" />
+                </div>
 
                 <div style={{ flex: '1 1 240px' }}>
                   <span
@@ -657,19 +635,28 @@ export const HomePage: React.FC = () => {
                 gap: '1rem',
               }}
             >
-              <DadiMascot
-                pose="delivery"
-                size={125}
-                title="Dadi with a packed grocery bag"
-                description="Dadi waving cheerfully beside a packed cloth shopping bag."
-              />
+              <div
+                style={{
+                  width: 64,
+                  height: 64,
+                  borderRadius: 16,
+                  background: 'var(--muted-leaf-soft)',
+                  color: 'var(--forest-olive)',
+                  display: 'grid',
+                  placeItems: 'center',
+                  flexShrink: 0,
+                }}
+                aria-hidden="true"
+              >
+                <Truck size={30} />
+              </div>
 
               <div>
                 <span
                   className="badge badge-leaf"
                   style={{ marginBottom: '0.4rem' }}
                 >
-                  Configurable Delivery Rules
+                  Local Delivery
                 </span>
 
                 <h3
@@ -796,17 +783,10 @@ export const HomePage: React.FC = () => {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '1rem',
+                justifyContent: 'center',
               }}
             >
-              <DadiMascot
-                pose="welcome"
-                size={140}
-                title="Dadi welcoming customers to Samarth Bhandar"
-                description="Dadi welcoming shoppers with folded hands."
-              />
-
-              <TulsiPlantIllustration size={52} />
+              <TulsiPlantIllustration size={96} />
             </div>
 
             <div>

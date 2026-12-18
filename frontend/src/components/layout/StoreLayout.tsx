@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, MessageCircle, ShoppingBag, X, Search, MapPin, UserRound } from 'lucide-react';
 import storeLogo from '../../assets/samarth-logo.webp';
 import { useStore } from '../../context/StoreContext';
@@ -10,6 +10,45 @@ import './StoreLayout.css';
 export const StoreLayout: React.FC = () => {
   const { cartCount, cartSubtotalPaise, setIsCartOpen, storeSettings, lastImportedAt } = useStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.slice(1);
+      requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [location.pathname, location.hash]);
+
+  const isNavItemActive = (to: string) => {
+    if (to === '/') {
+      return location.pathname === '/' && !location.hash;
+    }
+    if (to.startsWith('/#')) {
+      return location.pathname === '/' && location.hash === to.slice(1);
+    }
+    if (to === '/shop') {
+      return location.pathname === '/shop' && !location.search.includes('source=LOCAL');
+    }
+    if (to === '/shop?source=LOCAL') {
+      return location.pathname === '/shop' && location.search.includes('source=LOCAL');
+    }
+    return location.pathname === to;
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    navigate(trimmed ? `/shop?search=${encodeURIComponent(trimmed)}` : '/shop');
+  };
 
   const navItems = [
     { to: '/', label: 'Home' },
@@ -34,8 +73,7 @@ export const StoreLayout: React.FC = () => {
 
       <header className="site-header">
         <div className="site-header__notice">
-          <strong>Storefront Preview (Sample Data):</strong> Stock figures reflect the latest imported
-          snapshot ({snapshotDisplay}) and are confirmed by the shop before dispatch.
+          Fresh neighbourhood groceries below MRP · Same-day local delivery &amp; counter pickup
         </div>
 
         <div className="container site-header__bar">
@@ -48,32 +86,26 @@ export const StoreLayout: React.FC = () => {
             <img src={storeLogo} alt="Samarth Bhandar official logo" className="brand-logo-image" />
           </Link>
 
-          <div className="header-location">
-            <MapPin size={15} aria-hidden="true" />
-            <span><small>Delivering near</small><strong>Your neighbourhood</strong></span>
+          <div className="header-location" title={storeSettings?.storeAddress || 'Your neighbourhood'}>
+            <MapPin size={16} aria-hidden="true" />
+            <span>
+              <small>Delivering near</small>
+              <strong>{storeSettings?.storeAddress || 'Your neighbourhood'}</strong>
+            </span>
           </div>
 
-          <form className="header-search" action="/shop" method="get" role="search">
+          <form className="header-search" onSubmit={handleSearchSubmit} role="search">
             <Search size={18} aria-hidden="true" />
-            <input name="search" type="search" placeholder="Search for groceries, snacks, essentials..." aria-label="Search products" />
+            <input
+              name="search"
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search for groceries, snacks, essentials..."
+              aria-label="Search products"
+            />
             <button type="submit">Search</button>
           </form>
-
-          <nav className="site-nav" aria-label="Primary navigation">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className="site-nav__link"
-              >
-                {item.label}
-              </NavLink>
-            ))}
-            <NavLink to="/admin" className="site-nav__link site-nav__link--admin">
-              Admin Preview
-            </NavLink>
-          </nav>
 
           <div className="site-header__actions">
             <Link to="/admin" className="header-account" aria-label="Account and store admin"><UserRound size={19} /></Link>
@@ -98,6 +130,23 @@ export const StoreLayout: React.FC = () => {
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
+        </div>
+
+        <div className="site-nav-bar">
+          <nav className="container site-nav" aria-label="Primary navigation">
+            {navItems.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`site-nav__link${isNavItemActive(item.to) ? ' active' : ''}`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <NavLink to="/admin" className="site-nav__link site-nav__link--admin">
+              Admin
+            </NavLink>
+          </nav>
         </div>
 
         {mobileMenuOpen && (
