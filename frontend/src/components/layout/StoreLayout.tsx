@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Menu, MessageCircle, ShoppingBag, X } from 'lucide-react';
-import { BrandLogo } from '../common/BrandLogo';
-import { DadiMascot } from '../mascot/DadiMascot';
+import { Menu, MessageCircle, ShoppingBag, X, Search, MapPin, UserRound } from 'lucide-react';
+import storeLogo from '../../assets/samarth-logo.webp';
 import { useStore } from '../../context/StoreContext';
 import { formatRupees } from '../../utils/money';
 import { CartDrawer } from '../cart/CartDrawer';
@@ -46,8 +45,19 @@ export const StoreLayout: React.FC = () => {
             aria-label="Samarth Bhandar Home"
             onClick={() => setMobileMenuOpen(false)}
           >
-            <BrandLogo variant="horizontal" />
+            <img src={storeLogo} alt="Samarth Bhandar official logo" className="brand-logo-image" />
           </Link>
+
+          <div className="header-location">
+            <MapPin size={15} aria-hidden="true" />
+            <span><small>Delivering near</small><strong>Your neighbourhood</strong></span>
+          </div>
+
+          <form className="header-search" action="/shop" method="get" role="search">
+            <Search size={18} aria-hidden="true" />
+            <input name="search" type="search" placeholder="Search for groceries, snacks, essentials..." aria-label="Search products" />
+            <button type="submit">Search</button>
+          </form>
 
           <nav className="site-nav" aria-label="Primary navigation">
             {navItems.map((item) => (
@@ -66,6 +76,7 @@ export const StoreLayout: React.FC = () => {
           </nav>
 
           <div className="site-header__actions">
+            <Link to="/admin" className="header-account" aria-label="Account and store admin"><UserRound size={19} /></Link>
             <button
               type="button"
               className="cart-pill-btn"
@@ -128,7 +139,7 @@ export const StoreLayout: React.FC = () => {
           <div className="site-footer__grid">
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '0.8rem' }}>
-                <DadiMascot pose="sign" size={56} decorative />
+                <img src={storeLogo} alt="Samarth Bhandar official logo" className="brand-logo-image" />
                 <div>
                   <h2 className="site-footer__heading" style={{ marginBottom: '0.2rem', fontSize: '1.25rem' }}>
                     {storeSettings.storeName}

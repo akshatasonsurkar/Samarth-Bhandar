@@ -132,19 +132,25 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {product.unit && <span className="badge badge-neutral">{product.unit}</span>}
         </div>
 
-        <button
-          type="button"
-          className="product-card__title"
-          onClick={() => onInspect?.(product)}
-        >
-          {product.name}
-        </button>
-
+        <h3
+  className="product-card__title"
+  onClick={() => onInspect?.(product)}
+  role="button"
+  tabIndex={0}
+  onKeyDown={(e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onInspect?.(product);
+    }
+  }}
+>
+  {product.name}
+</h3>
         {featuredVariant && product.description && (
-          <p style={{ fontSize: '0.84rem', color: 'var(--cocoa-muted)', margin: 0 }}>
-            {product.description}
-          </p>
-        )}
+  <p className="product-card__description">
+    {product.description}
+  </p>
+)}
 
         <div className="product-card__price-row">
           <span className="product-card__selling tabular-nums">
