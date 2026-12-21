@@ -12,17 +12,26 @@ export const ShopPage: React.FC = () => {
 
   const initialSource = searchParams.get('source') ?? 'ALL';
   const initialCat = searchParams.get('category') ?? 'all';
+  const initialQuery = searchParams.get('q') ?? '';
+  const initialSort = (searchParams.get('sort') as 'featured' | 'price-asc' | 'price-desc' | 'savings') || 'featured';
 
   const [sourceFilter, setSourceFilter] = useState<string>(initialSource);
   const [categoryFilter, setCategoryFilter] = useState<string>(initialCat);
   const [availabilityFilter, setAvailabilityFilter] = useState<'ALL' | 'AVAILABLE'>('ALL');
-  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'savings'>('featured');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'savings'>(initialSort);
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [inspectedProduct, setInspectedProduct] = useState<Product | null>(null);
 
   useEffect(() => {
-    const s = searchParams.get('source');
-    if (s) setSourceFilter(s);
+    setSourceFilter(searchParams.get('source') ?? 'ALL');
+    setCategoryFilter(searchParams.get('category') ?? 'all');
+    setSearchQuery(searchParams.get('q') ?? '');
+    const s = searchParams.get('sort');
+    if (s === 'featured' || s === 'price-asc' || s === 'price-desc' || s === 'savings') {
+      setSortBy(s);
+    } else {
+      setSortBy('featured');
+    }
   }, [searchParams]);
 
   const filteredProducts = useMemo(() => {
@@ -58,12 +67,35 @@ export const ShopPage: React.FC = () => {
 
   const handleSourceChange = (val: string) => {
     setSourceFilter(val);
+    const next = new URLSearchParams(searchParams);
     if (val === 'ALL') {
-      searchParams.delete('source');
+      next.delete('source');
     } else {
-      searchParams.set('source', val);
+      next.set('source', val);
     }
-    setSearchParams(searchParams, { replace: true });
+    setSearchParams(next, { replace: true });
+  };
+
+  const handleCategoryChange = (val: string) => {
+    setCategoryFilter(val);
+    const next = new URLSearchParams(searchParams);
+    if (val === 'all') {
+      next.delete('category');
+    } else {
+      next.set('category', val);
+    }
+    setSearchParams(next, { replace: true });
+  };
+
+  const handleSortChange = (val: 'featured' | 'price-asc' | 'price-desc' | 'savings') => {
+    setSortBy(val);
+    const next = new URLSearchParams(searchParams);
+    if (val === 'featured') {
+      next.delete('sort');
+    } else {
+      next.set('sort', val);
+    }
+    setSearchParams(next, { replace: true });
   };
 
   return (
@@ -171,7 +203,7 @@ export const ShopPage: React.FC = () => {
               aria-label="Sort products"
               value={sortBy}
               onChange={(e) =>
-                setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc' | 'savings')
+                handleSortChange(e.target.value as 'featured' | 'price-asc' | 'price-desc' | 'savings')
               }
             >
               <option value="featured">Sort: Local First &amp; Name</option>
@@ -186,7 +218,7 @@ export const ShopPage: React.FC = () => {
               type="button"
               className="category-pill"
               aria-pressed={categoryFilter === 'all'}
-              onClick={() => setCategoryFilter('all')}
+              onClick={() => handleCategoryChange('all')}
             >
               All Categories
             </button>
@@ -196,7 +228,7 @@ export const ShopPage: React.FC = () => {
                 type="button"
                 className="category-pill"
                 aria-pressed={categoryFilter === cat.id}
-                onClick={() => setCategoryFilter(cat.id)}
+                onClick={() => handleCategoryChange(cat.id)}
               >
                 {cat.name}
               </button>
@@ -218,8 +250,10 @@ export const ShopPage: React.FC = () => {
               onClick={() => {
                 setSearchQuery('');
                 setCategoryFilter('all');
-                handleSourceChange('ALL');
+                setSourceFilter('ALL');
                 setAvailabilityFilter('ALL');
+                setSortBy('featured');
+                setSearchParams({}, { replace: true });
               }}
             >
               Clear All Filters

@@ -1,62 +1,103 @@
 :root {
   /* ========================================================================
-     WHITE-FIRST ATTRACTIVE GROCERY PALETTE (Crisp #FFFFFF + Warm Appetizing Accents)
+     SAMARTH BHANDAR — DESIGN SYSTEM (Exact Palette from Design 0, 1 & 2)
      ======================================================================== */
-  --paper-cream: #FFFDF7;
-  --warm-ivory: #FFFDF7;
-  --bg-page: #FFFDF7;
-  --bg-surface: #FFFFFF;
-  --bg-tinted: #FFF6E5;
-  --bg-placeholder: #F7F5F2;
+  /* Pastel Tints */
+  --tint-mint: #EFFAF3;
+  --tint-cream: #FEFCE8;
+  --tint-sky: #F0F9FF;
+  --tint-peach: #FFF4ED;
+  --tint-rose: #FFF1F2;
 
-  /* Appetizing Coral-Terracotta (Primary CTAs & Highlights) */
-  --apple-terracotta: #E0533C;
-  --apple-terracotta-deep: #BD3B26;
-  --orchard-blush: #F4A99D;
-  --orchard-blush-soft: #FFF0ED;
+  /* Brand Primary (Deep Forest Green) */
+  --primary: #00652C;
+  --on-primary: #FFFFFF;
+  --primary-container: #15803D;
+  --on-primary-container: #D3FFD5;
 
-  /* Fresh Coriander / Leaf Green (Local, Freshness & Stock) */
-  --muted-leaf: #3E8850;
-  --muted-leaf-soft: #EAF6ED;
-  --sage: #5EA06D;
-  --forest-olive: #2E6F3E;
-  --forest-olive-deep: #1E542B;
+  /* Brand Secondary (Burnt Orange / Terracotta) */
+  --secondary: #A73A00;
+  --on-secondary: #FFFFFF;
+  --secondary-container: #FD651E;
+  --on-secondary-container: #571A00;
 
-  /* Turmeric / Marigold & Spice Accents (Offers & Seasonal Snacks) */
-  --soft-apricot: #FFD9A8;
-  --soft-apricot-wash: #FFF4E2;
-  --pumpkin: #EC862F;
-  --cinnamon: #B35012;
-  --butter-yellow: #F7C948;
-  --butter-wash: #FFFBEB;
-  --warm-wheat: #E2B04A;
+  /* Brand Tertiary (Berry Rose) */
+  --tertiary: #97344A;
+  --on-tertiary: #FFFFFF;
 
-  /* Crisp Comic-Ink Neutrals for High Contrast on White */
-  --cocoa-ink: #261A15;
-  --cocoa-brown: #4A352C;
-  --cocoa-muted: #695248;
-  --cocoa-line: rgba(38, 26, 21, 0.14);
-  --cocoa-line-strong: rgba(38, 26, 21, 0.28);
+  /* Error */
+  --error: #BA1A1A;
+  --on-error: #FFFFFF;
+  --error-container: #FFDAD6;
+  --on-error-container: #93000A;
 
-  --text-primary: var(--cocoa-ink);
-  --text-secondary: var(--cocoa-brown);
-  --text-muted: var(--cocoa-muted);
+  /* Neutrals & Surfaces */
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-dim: #E8EDE9;
+  --surface-bright: #FFFFFF;
+  --surface-lowest: #FFFFFF;
+  --surface-low: #F8FAF8;
+  --surface-container: #F1F5F2;
+  --surface-high: #E8EEEA;
+  --surface-highest: #DCE4DE;
+  --surface-variant: #DAE6D7;
+
+  /* Text & Outlines */
+  --on-surface: #141E15;
+  --on-surface-variant: #3F493F;
+  --outline: #6F7A6E;
+  --outline-variant: #E2E8E2;
+  --inverse-surface: #213145;
+  --inverse-on-surface: #EAF1FF;
+
+  /* Legacy alias mappings so secondary pages stay 100% cohesive */
+  --bg-page: var(--surface);
+  --bg-surface: var(--surface-lowest);
+  --bg-placeholder: var(--surface-low);
+  --paper-cream: var(--surface-low);
+  --warm-ivory: var(--surface-lowest);
+  --cocoa-ink: var(--on-surface);
+  --cocoa-brown: var(--on-surface-variant);
+  --cocoa-muted: var(--outline);
+  --cocoa-line: var(--outline-variant);
+  --cocoa-line-strong: var(--outline-variant);
+  --apple-terracotta: var(--secondary);
+  --apple-terracotta-deep: #8A2F00;
+  --forest-olive: var(--primary);
+  --forest-olive-deep: var(--primary);
+  --muted-leaf: var(--primary-container);
+  --muted-leaf-soft: var(--tint-mint);
+  --butter-wash: var(--tint-cream);
+  --warm-wheat: var(--outline-variant);
+  --soft-apricot-wash: var(--tint-peach);
+  --pumpkin: var(--secondary-container);
+  --cinnamon: var(--secondary);
+  --orchard-blush-soft: var(--tint-rose);
+  --orchard-blush: var(--tertiary);
+  --butter-yellow: var(--tint-cream);
   --text-on-accent: #FFFFFF;
 
   /* Typography */
-  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
-  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Gelasio', Georgia, serif;
+  --font-serif: 'Gelasio', Georgia, serif;
+  --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Red Hat Mono', monospace;
 
-  /* Scale & spacing */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
 
-  /* Crisp, cheerful cartoon-card elevation on white */
-  --shadow-card: 0 3px 0 rgba(38, 26, 21, 0.08), 0 10px 24px rgba(38, 26, 21, 0.05);
-  --shadow-float: 0 4px 0 rgba(38, 26, 21, 0.14), 0 14px 28px rgba(38, 26, 21, 0.09);
+  /* Transitions */
+  --transition-calm: 150ms ease-out;
+  --transition-enter: 220ms cubic-bezier(0.2, 0, 0, 1);
 
-  --container-max: 1180px;
-  --transition-calm: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* Layout */
+  --container-max: 1280px;
+  --page-margin: 32px;
 }

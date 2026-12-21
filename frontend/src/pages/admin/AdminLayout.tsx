@@ -12,7 +12,7 @@ import {
   Store,
 } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
-import { DadiMascot } from '../../components/mascot/DadiMascot';
+import { BrandLogo } from '../../components/common/BrandLogo';
 
 export const AdminLayout: React.FC = () => {
   const { isAdminSignedIn, setIsAdminSignedIn, resetDemoData } = useStore();
@@ -22,7 +22,9 @@ export const AdminLayout: React.FC = () => {
       <div className="section-block">
         <div className="container" style={{ maxWidth: '520px' }}>
           <div className="paper-panel" style={{ padding: '2rem', textAlign: 'center' }}>
-            <DadiMascot pose="sign" size={88} decorative />
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.75rem' }}>
+              <BrandLogo />
+            </div>
             <h1 style={{ fontSize: '1.5rem', marginTop: '0.75rem', marginBottom: '0.4rem' }}>
               Samarth Bhandar — Staff Admin Preview
             </h1>
@@ -78,13 +80,10 @@ export const AdminLayout: React.FC = () => {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <DadiMascot pose="sign" size={42} decorative />
+            <BrandLogo />
             <div>
-              <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem' }}>
-                Samarth Bhandar Admin
-              </strong>
-              <div style={{ fontSize: '0.76rem', color: 'var(--cocoa-muted)' }}>
-                Frontend Preview State (Not yet connected to Express + Firebase)
+              <div style={{ fontSize: '0.76rem', color: 'var(--on-surface-variant)' }}>
+                Staff Admin · Frontend Preview State
               </div>
             </div>
           </div>

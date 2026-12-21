@@ -1,9 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Minus, Plus, Trash2, X } from 'lucide-react';
+import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { formatRupees } from '../../utils/money';
-import { DadiMascot } from '../mascot/DadiMascot';
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -23,12 +22,12 @@ export const CartDrawer: React.FC = () => {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Your grocery basket"
+      aria-label="Your shopping cart"
       style={{
         position: 'fixed',
         inset: 0,
         zIndex: 110,
-        background: 'rgba(74, 49, 41, 0.5)',
+        background: 'rgba(20, 30, 21, 0.42)',
         display: 'flex',
         justifyContent: 'flex-end',
       }}
@@ -37,10 +36,10 @@ export const CartDrawer: React.FC = () => {
       <aside
         style={{
           width: '100%',
-          maxWidth: '430px',
+          maxWidth: '420px',
           height: '100%',
-          background: 'var(--paper-cream)',
-          borderLeft: '2px solid var(--cocoa-ink)',
+          background: 'var(--surface)',
+          borderLeft: '1px solid var(--outline-variant)',
           display: 'flex',
           flexDirection: 'column',
         }}
@@ -48,43 +47,50 @@ export const CartDrawer: React.FC = () => {
       >
         <div
           style={{
-            padding: '1rem 1.25rem',
-            borderBottom: '1.5px dashed var(--cocoa-line-strong)',
-            background: 'var(--warm-ivory)',
+            padding: '16px 20px',
+            borderBottom: '1px solid var(--outline-variant)',
+            background: 'var(--surface-low)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
           }}
         >
           <div>
-            <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Your Grocery Basket</h2>
-            <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--cocoa-muted)' }}>
-              Prices &amp; stock are verified again at checkout
+            <h2 style={{ margin: 0, fontSize: '20px' }}>Your Shopping Cart</h2>
+            <p style={{ margin: 0, fontSize: '12px', color: 'var(--on-surface-variant)' }}>
+              Prices &amp; stock are verified before dispatch
             </p>
           </div>
           <button
             type="button"
-            className="btn btn-ghost"
+            className="btn-icon"
             onClick={() => setIsCartOpen(false)}
-            aria-label="Close basket"
+            aria-label="Close cart"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </div>
 
-        <div style={{ flex: 1, overflowY: 'auto', padding: '1rem 1.25rem' }}>
+        <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px' }}>
           {cart.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
-              <DadiMascot
-                pose="packing"
-                size={130}
-                title="Empty basket illustration"
-                description="Dadi holding an empty grocery bag waiting for your items."
-              />
-              <h3 style={{ marginTop: '0.75rem', marginBottom: '0.35rem' }}>
-                Your basket is empty
-              </h3>
-              <p style={{ fontSize: '0.9rem', color: 'var(--cocoa-muted)', marginBottom: '1.2rem' }}>
+            <div style={{ textAlign: 'center', padding: '48px 16px' }}>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '56px',
+                  height: '56px',
+                  borderRadius: '9999px',
+                  background: 'var(--tint-mint)',
+                  color: 'var(--primary)',
+                  marginBottom: '12px',
+                }}
+              >
+                <ShoppingBag size={24} />
+              </span>
+              <h3 style={{ marginBottom: '6px', fontSize: '20px' }}>Your cart is empty</h3>
+              <p style={{ fontSize: '14px', color: 'var(--on-surface-variant)', marginBottom: '20px' }}>
                 Add everyday groceries, spices, or homemade snacks to start your order.
               </p>
               <Link
@@ -92,11 +98,11 @@ export const CartDrawer: React.FC = () => {
                 className="btn btn-primary"
                 onClick={() => setIsCartOpen(false)}
               >
-                Browse Catalogue
+                Browse Products
               </Link>
             </div>
           ) : (
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.8rem' }}>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '12px' }}>
               {cart.map((item) => {
                 const product = getProductById(item.productId);
                 if (!product) return null;
@@ -105,16 +111,22 @@ export const CartDrawer: React.FC = () => {
                     key={item.productId}
                     className="paper-panel"
                     style={{
-                      padding: '0.85rem',
+                      padding: '12px 14px',
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '0.5rem',
+                      gap: '10px',
                     }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
                       <div>
-                        <div style={{ fontWeight: 600, fontSize: '0.95rem' }}>{product.name}</div>
-                        <div style={{ fontSize: '0.78rem', color: 'var(--cocoa-muted)' }}>
+                        <Link
+                          to={`/product/${product.id}`}
+                          onClick={() => setIsCartOpen(false)}
+                          style={{ fontWeight: 700, fontSize: '14px', color: 'var(--on-surface)' }}
+                        >
+                          {product.name}
+                        </Link>
+                        <div style={{ fontSize: '12px', color: 'var(--on-surface-variant)' }}>
                           {product.unit} · {formatRupees(product.sellingPrice)} each
                         </div>
                       </div>
@@ -122,9 +134,9 @@ export const CartDrawer: React.FC = () => {
                         type="button"
                         className="btn btn-ghost btn-sm"
                         onClick={() => removeFromCart(product.id)}
-                        aria-label={`Remove ${product.name} from basket`}
+                        aria-label={`Remove ${product.name}`}
                       >
-                        <Trash2 size={16} />
+                        <Trash2 size={15} />
                       </button>
                     </div>
 
@@ -135,7 +147,7 @@ export const CartDrawer: React.FC = () => {
                         justifyContent: 'space-between',
                       }}
                     >
-                      <div className="qty-stepper" style={{ width: '130px', minHeight: '36px' }}>
+                      <div className="qty-stepper" style={{ minHeight: '32px' }}>
                         <button
                           type="button"
                           onClick={() => updateCartQuantity(product.id, item.quantity - 1)}
@@ -155,7 +167,7 @@ export const CartDrawer: React.FC = () => {
                         </button>
                       </div>
 
-                      <strong className="tabular-nums" style={{ fontSize: '1rem' }}>
+                      <strong className="tabular-nums" style={{ fontSize: '15px', color: 'var(--primary)' }}>
                         {formatRupees(product.sellingPrice * item.quantity)}
                       </strong>
                     </div>
@@ -169,15 +181,15 @@ export const CartDrawer: React.FC = () => {
         {cart.length > 0 && (
           <div
             style={{
-              padding: '1rem 1.25rem 1.25rem',
-              borderTop: '1.5px solid var(--cocoa-line-strong)',
-              background: 'var(--warm-ivory)',
+              padding: '16px 20px 20px',
+              borderTop: '1px solid var(--outline-variant)',
+              background: 'var(--surface-low)',
               display: 'grid',
-              gap: '0.65rem',
+              gap: '10px',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.95rem' }}>
-              <span>Subtotal</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px' }}>
+              <span style={{ color: 'var(--on-surface-variant)' }}>Subtotal</span>
               <strong className="tabular-nums">{formatRupees(cartSubtotalPaise)}</strong>
             </div>
             {cartSavingsPaise > 0 && (
@@ -185,26 +197,31 @@ export const CartDrawer: React.FC = () => {
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
-                  fontSize: '0.86rem',
-                  color: 'var(--forest-olive-deep)',
-                  fontWeight: 600,
+                  fontSize: '13px',
+                  color: 'var(--primary)',
+                  fontWeight: 700,
                 }}
               >
                 <span>Savings vs MRP</span>
                 <span className="tabular-nums">-{formatRupees(cartSavingsPaise)}</span>
               </div>
             )}
-            <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--cocoa-muted)' }}>
-              Delivery charges &amp; area minimums are calculated cleanly at checkout.
-            </p>
-            <Link
-              to="/checkout"
-              className="btn btn-primary"
-              style={{ width: '100%' }}
-              onClick={() => setIsCartOpen(false)}
-            >
-              Proceed to Checkout
-            </Link>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+              <Link
+                to="/cart"
+                className="btn btn-secondary"
+                onClick={() => setIsCartOpen(false)}
+              >
+                View Cart
+              </Link>
+              <Link
+                to="/checkout"
+                className="btn btn-primary"
+                onClick={() => setIsCartOpen(false)}
+              >
+                Checkout
+              </Link>
+            </div>
           </div>
         )}
       </aside>
