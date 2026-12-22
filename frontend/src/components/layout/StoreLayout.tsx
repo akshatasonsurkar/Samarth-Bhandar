@@ -387,29 +387,17 @@ export const StoreLayout: React.FC = () => {
           </div>
 
           <div className="site-footer__col">
-            <h4 className="site-footer__heading">Weekly Offers</h4>
-            <p className="site-footer__link" style={{ margin: 0 }}>
-              Get updates on fresh local batches and weekly below-MRP deals.
+            <h4 className="site-footer__heading">Store Info</h4>
+            <p className="site-footer__link" style={{ margin: 0, alignItems: 'flex-start' }}>
+              <MapPin size={14} aria-hidden="true" style={{ marginTop: 3, flexShrink: 0 }} />
+              <span>{storeSettings.address}</span>
             </p>
-            <form onSubmit={handleJoin} style={{ display: 'flex', gap: '6px', marginTop: '4px' }}>
-              <input
-                type="email"
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="you@example.com"
-                aria-label="Email address"
-                className="field-input"
-                style={{ minHeight: '36px', fontSize: '12px', padding: '6px 10px' }}
-              />
-              <button type="submit" className="btn btn-primary btn-sm" style={{ flexShrink: 0 }}>
-                Join
-              </button>
-            </form>
-            {newsletterJoined && (
-              <span style={{ fontSize: '12px', color: 'var(--primary)', fontWeight: 700 }}>
-                Thanks — noted in preview!
-              </span>
-            )}
+            <p className="site-footer__link" style={{ margin: 0 }}>
+              {storeSettings.openingHours}
+            </p>
+            <p className="site-footer__link" style={{ margin: 0 }}>
+              {storeSettings.deliveryTimings}
+            </p>
           </div>
         </div>
 

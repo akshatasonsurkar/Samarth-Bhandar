@@ -599,8 +599,8 @@ export const SAMPLE_STORE_SETTINGS: StoreSettings = {
   tagline: 'Your friendly neighbourhood shop for everyday groceries & homemade goodness',
   description:
     'A warm neighbourhood supermarket serving daily household essentials, branded groceries below MRP, devotional items, and carefully packed local & homemade foods.',
-  address: 'Placeholder Address — Update shop number, street, city & pincode in Admin Settings',
-  mapLink: '',
+  address: 'Samarth Bhandar Co-op Consumer Central Stores Ltd., Wagle Estate, Shree Nagar, Thane West, Maharashtra',
+  mapLink: 'https://maps.app.goo.gl/b2uW1dLUZF9A4ftw6?g_st=aw',
   phone: '+91 88284 39042',
   whatsappNumber: '918828439042',
   instagramUrl: '',

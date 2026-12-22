@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <circle cx="128" cy="128" r="112" fill="#F5F5F5"/>
+  <!-- Pantry Jar -->
+  <rect x="96" y="66" width="64" height="16" rx="6" fill="#111111"/>
+  <rect x="82" y="86" width="92" height="102" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="96" y="116" width="64" height="36" rx="6" fill="#F5F5F5" stroke="#111111" stroke-width="6"/>
+  <line x1="112" y1="134" x2="144" y2="134" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <circle cx="128" cy="128" r="112" fill="#F5F5F5"/>
+  <!-- House Body -->
+  <path d="M72 118L128 72L184 118V180C184 183.314 181.314 186 178 186H78C74.686 186 72 183.314 72 180V118Z" fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Door -->
+  <path d="M112 186V142C112 137.582 115.582 134 120 134H136C140.418 134 144 137.582 144 142V186" fill="#F5F5F5" stroke="#111111" stroke-width="6" stroke-linejoin="round"/>
+</svg>

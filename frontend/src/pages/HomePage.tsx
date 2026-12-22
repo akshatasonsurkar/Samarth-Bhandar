@@ -3,36 +3,37 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Clock,
-  Coffee,
-  Cookie,
-  Flame,
-  Home as HomeIcon,
   Leaf,
   MapPin,
   MessageCircle,
   Phone,
-  Sparkles,
   Tag,
   Truck,
-  Wheat,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/catalogue/ProductCard';
 import { formatRupees } from '../utils/money';
 import groceryPhoto from '../assets/samarth-grocery.png';
+import groceriesStaplesIcon from '../assets/icons/groceries-staples.svg';
+import homemadeLocalIcon from '../assets/icons/homemade-local.svg';
+import snacksBiscuitsIcon from '../assets/icons/snacks-biscuits.svg';
+import beveragesIcon from '../assets/icons/beverages.svg';
+import householdCareIcon from '../assets/icons/household-care.svg';
+import personalCareIcon from '../assets/icons/personal-care.svg';
+import devotionalPoojaIcon from '../assets/icons/devotional-pooja.svg';
 import './HomePage.css';
 
 const CATEGORY_VISUALS: Record<
   string,
-  { tint: 'mint' | 'cream' | 'sky' | 'peach' | 'rose'; Icon: React.FC<{ size?: number }> }
+  { tint: 'mint' | 'cream' | 'sky' | 'peach' | 'rose'; iconSrc: string }
 > = {
-  'groceries-staples': { tint: 'cream', Icon: Wheat },
-  'homemade-local': { tint: 'mint', Icon: Leaf },
-  'snacks-biscuits': { tint: 'peach', Icon: Cookie },
-  beverages: { tint: 'sky', Icon: Coffee },
-  'household-care': { tint: 'mint', Icon: HomeIcon },
-  'personal-care': { tint: 'rose', Icon: Sparkles },
-  'devotional-pooja': { tint: 'cream', Icon: Flame },
+  'groceries-staples': { tint: 'cream', iconSrc: groceriesStaplesIcon },
+  'homemade-local': { tint: 'mint', iconSrc: homemadeLocalIcon },
+  'snacks-biscuits': { tint: 'peach', iconSrc: snacksBiscuitsIcon },
+  beverages: { tint: 'sky', iconSrc: beveragesIcon },
+  'household-care': { tint: 'mint', iconSrc: householdCareIcon },
+  'personal-care': { tint: 'rose', iconSrc: personalCareIcon },
+  'devotional-pooja': { tint: 'cream', iconSrc: devotionalPoojaIcon },
 };
 
 type FilterTab = 'all' | 'local' | 'staples' | 'snacks' | 'household';
@@ -132,16 +133,11 @@ export const HomePage: React.FC = () => {
               <div>
                 <h3 style={{ fontSize: '16px', margin: 0 }}>Find Samarth Bhandar</h3>
                 <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'var(--on-surface-variant)' }}>
-                  Update your exact shop pin in Admin Settings anytime.
+                  {storeSettings.address}
                 </p>
               </div>
               <a
-                href={
-                  storeSettings.mapLink ||
-                  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    storeSettings.storeName,
-                  )}`
-                }
+                href={storeSettings.mapLink || 'https://maps.app.goo.gl/b2uW1dLUZF9A4ftw6?g_st=aw'}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-secondary btn-sm"
@@ -156,8 +152,8 @@ export const HomePage: React.FC = () => {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               src={`https://maps.google.com/maps?q=${encodeURIComponent(
-                storeSettings.mapLink || 'Samarth Bhandar Mumbai Maharashtra',
-              )}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
+                'Samarth Bhandar Co-op Consumer Central Stores Limited, Wagle Industrial Estate, Shree Nagar, Thane West, Maharashtra',
+              )}&t=&z=16&ie=UTF8&iwloc=&output=embed`}
             />
           </div>
         </div>
@@ -178,8 +174,10 @@ export const HomePage: React.FC = () => {
 
           <div className="categories-grid">
             {categories.map((cat) => {
-              const visual = CATEGORY_VISUALS[cat.id] ?? { tint: 'mint', Icon: Leaf };
-              const Icon = visual.Icon;
+              const visual = CATEGORY_VISUALS[cat.id] ?? {
+                tint: 'mint',
+                iconSrc: homemadeLocalIcon,
+              };
               const count = categoryCounts[cat.id] ?? 0;
 
               return (
@@ -189,7 +187,13 @@ export const HomePage: React.FC = () => {
                   className={`category-tile category-tile--${visual.tint}`}
                 >
                   <span className="category-tile__icon" aria-hidden="true">
-                    <Icon size={22} />
+                    <img
+                      src={visual.iconSrc}
+                      alt=""
+                      width={26}
+                      height={26}
+                      style={{ display: 'block', objectFit: 'contain' }}
+                    />
                   </span>
                   <span className="category-tile__name">{cat.name}</span>
                   <span className="category-tile__count tabular-nums">
@@ -414,41 +418,6 @@ export const HomePage: React.FC = () => {
                 </tbody>
               </table>
             </div>
-          </div>
-
-          {/* Embedded Google Map for Store Location */}
-          <div className="store-map-card" id="location">
-            <div className="store-map-card__header">
-              <div>
-                <h3 style={{ fontSize: '16px', margin: 0 }}>Find Samarth Bhandar</h3>
-                <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'var(--on-surface-variant)' }}>
-                  Update your exact shop pin in Admin Settings anytime.
-                </p>
-              </div>
-              <a
-                href={
-                  storeSettings.mapLink ||
-                  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    storeSettings.storeName,
-                  )}`
-                }
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-secondary btn-sm"
-              >
-                <MapPin size={14} aria-hidden="true" />
-                Open in Google Maps
-              </a>
-            </div>
-            <iframe
-              className="store-map-frame"
-              title="Samarth Bhandar Store Location Map"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(
-                storeSettings.mapLink || 'Samarth Bhandar Mumbai Maharashtra',
-              )}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
-            />
           </div>
         </div>
       </section>

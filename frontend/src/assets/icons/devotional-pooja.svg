@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <circle cx="128" cy="128" r="112" fill="#F5F5F5"/>
+  <!-- Flame -->
+  <path d="M128 68C128 68 148 92 148 108C148 119.046 139.046 128 128 128C116.954 128 108 119.046 108 108C108 92 128 68 128 68Z" fill="#111111"/>
+  <!-- Diya Bowl -->
+  <path d="M68 136H188C182 162 158 178 128 178C98 178 74 162 68 136Z" fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Base -->
+  <rect x="104" y="178" width="48" height="10" rx="5" fill="#111111"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <circle cx="128" cy="128" r="112" fill="#F5F5F5"/>
+  <!-- Steam -->
+  <line x1="104" y1="74" x2="104" y2="90" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+  <line x1="126" y1="68" x2="126" y2="90" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+  <line x1="148" y1="74" x2="148" y2="90" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+  <!-- Handle -->
+  <path d="M168 114H180C190 114 196 122 196 132C196 142 190 150 180 150H168" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+  <!-- Cup Body -->
+  <path d="M76 106H168V148C168 168 152 182 122 182C92 182 76 168 76 148V106Z" fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+</svg>

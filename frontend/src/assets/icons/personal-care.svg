@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <circle cx="128" cy="128" r="112" fill="#F5F5F5"/>
+  <!-- Pump Head & Stem -->
+  <path d="M110 68H154" stroke="#111111" stroke-width="8" stroke-linecap="round"/>
+  <line x1="128" y1="68" x2="128" y2="86" stroke="#111111" stroke-width="7"/>
+  <!-- Collar -->
+  <rect x="112" y="84" width="32" height="14" rx="4" fill="#111111"/>
+  <!-- Bottle Body -->
+  <rect x="86" y="98" width="84" height="92" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Label -->
+  <rect x="100" y="122" width="56" height="44" rx="6" fill="#F5F5F5" stroke="#111111" stroke-width="5"/>
+  <!-- Clean Sparkle Accent -->
+  <path d="M128 131L131.5 140.5L141 144L131.5 147.5L128 157L124.5 147.5L115 144L124.5 140.5L128 131Z" fill="#111111"/>
+</svg>

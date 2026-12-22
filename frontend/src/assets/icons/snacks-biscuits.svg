@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <circle cx="128" cy="128" r="112" fill="#F5F5F5"/>
+  <!-- Crisp Geometric Bitten Cookie -->
+  <path
+    d="M182.2 107.4 A58 58 0 1 1 148.6 73.8 A24 24 0 0 0 182.2 107.4 Z"
+    fill="#FFFFFF"
+    stroke="#111111"
+    stroke-width="7"
+    stroke-linejoin="round"
+  />
+  <!-- Chocolate Chips -->
+  <circle cx="108" cy="106" r="6.5" fill="#111111"/>
+  <circle cx="136" cy="124" r="5.5" fill="#111111"/>
+  <circle cx="102" cy="144" r="5.5" fill="#111111"/>
+  <circle cx="134" cy="156" r="6.5" fill="#111111"/>
+  <!-- Floating Crumbs -->
+  <circle cx="174" cy="82" r="4.5" fill="#111111"/>
+  <circle cx="188" cy="95" r="3" fill="#111111"/>
+</svg>
